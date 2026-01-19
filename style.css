@@ -1,0 +1,919 @@
+/* --- Root Variables for Themes  --- */
+:root {
+    --primary: #007bff;
+    --primary-dark: #0056b3;
+    --bg-color: #ffffff;
+    --bg-alt: #f8f9fa;
+    --text-color: #333333;
+    --text-muted: #666666;
+    --navbar-bg: #ffffff;
+    --border-color: #dddddd;
+    --shadow: 0 4px 6px rgba(0,0,0,0.1);
+    --transition: all 0.3s ease;
+}
+
+[data-theme="dark"] {
+    --primary: #37b7ff;
+    --primary-dark: #0091ff;
+    --bg-color: #121212;
+    --bg-alt: #1e1e1e;
+    --text-color: #e0e0e0;
+    --text-muted: #b0b0b0;
+    --navbar-bg: #1e1e1e;
+    --border-color: #333333;
+}
+
+/* --- Global Styles --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    transition: var(--transition);
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section { padding: 80px 0; }
+.bg-alt { background-color: var(--bg-alt); }
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: var(--primary);
+    margin: 10px auto;
+}
+
+/* --- Navbar Styling [cite: 21] --- */
+.navbar {
+    height: 70px;
+    background: var(--navbar-bg);
+    display: flex;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.nav-container {
+    width: 90%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-decoration: none;
+    color: var(--text-color);
+}
+/* Hero Container Layout */
+.hero-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 100px 20px;
+    gap: 50px;
+}
+
+/* Image Styling - Circular Frame */
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+
+.hero-image img {
+    /* To make a perfect circle, width and height must be equal */
+    width: 300px; 
+    height: 300px; 
+    object-fit: cover; /* Ensures the image doesn't stretch */
+    border-radius: 50%; /* This creates the circle */
+    border: 8px solid var(--primary); /* Thick border as requested in OEL tasks */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    transition: var(--transition);
+}
+
+/* Text Styling */
+.hero-content {
+    flex: 1;
+    text-align: left;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    margin-bottom: 10px;
+    color: var(--text-color);
+}
+
+/* --- ANIMATIONS --- */
+
+.animate-left {
+    animation: slideInLeft 1.5s ease-out;
+}
+
+.animate-right {
+    animation: slideInRight 1.5s ease-out;
+}
+
+
+/* Floating Animation for the Circular Image */
+.profile-img {
+    animation: floating 3s ease-in-out infinite;
+}
+
+@keyframes slideInLeft {
+    0% { opacity: 0; transform: translateX(-100px); }
+    100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+    0% { opacity: 0; transform: translateX(100px); }
+    100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes floating {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* Responsive: Stacks for mobile devices */
+@media (max-width: 768px) {
+    .hero-container {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 50px;
+    }
+    .hero-image img {
+        width: 200px;
+        height: 200px;
+    }
+    .hero-content {
+        text-align: center;
+    }
+}
+
+
+/* This darkens the background image so Umar's name is easy to see */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6); /* 0.6 is the darkness level */
+    z-index: 1;
+}
+
+.hero-container {
+    position: relative;
+    z-index: 2; /* Ensures content stays ABOVE the background and overlay */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    width: 100%;
+    gap: 50px;
+}
+
+
+
+.logo span { color: var(--primary); }
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.nav-menu a:hover { color: var(--primary); }
+
+.theme-btn {
+    background: none;
+    border: none;
+    color: var(--text-color);
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+
+/* --- Hero Section --- */
+.hero-section {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('hero-bg.jpg');
+    background-size: cover;
+    color: white;
+}
+/* Paste this into your style.css file */
+.hero-section {
+    position: relative;
+    min-height: 100vh; /* Ensures it covers the full screen height */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    /* Applying the UET Abbottabad Campus Background with a dark overlay */
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                      url('image2.png');
+    
+    /* Responsive Settings as required by OEL [cite: 13, 21] */
+    background-size: cover;      /* Fills the entire screen [cite: 13, 21] */
+    background-position: center;  /* Keeps the building centered */
+    background-repeat: no-repeat;
+    background-attachment: fixed; /* Advanced parallax effect [cite: 13] */
+    overflow: hidden;
+}
+
+
+/* Add this to ensure your text is readable over the image */
+.hero-container {
+    position: relative;
+    z-index: 2; /* Keeps content above the background */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 90%;
+    max-width: 1200px;
+}
+
+.highlight { color: var(--primary); }
+
+.btn {
+    padding: 12px 30px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.btn.primary,.btn.secondary { background: var(--primary); color: white; border: none; }
+.btn.primary:hover,.btn.secondary:hover { background: var(--primary-dark); }
+
+
+
+/* --- Table Styles  --- */
+.table-wrapper { overflow-x: auto; margin-top: 20px; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-color);
+}
+#CV.section {
+    padding-bottom: 120px; /* Reduces the bottom space significantly */
+}
+/* --- Custom Hide Button Styling --- */
+#HideCV {
+    background-color: #dc3545; /* Professional Red color */
+    color: white;              /* White text */
+    border: none;              /* Removes white borders */
+}
+
+/* Hover effect for the Hide button */
+#HideCV:hover {
+    background-color: #a71d2a; /* Darker red on hover */
+    transform: scale(1.05);    /* Slight grow animation */
+}
+
+/* Adjusting for Dark Mode */
+[data-theme="dark"] #HideCV {
+    background-color: #ff5c6c; /* Brighter red for visibility in Dark Mode */
+}
+#cvembed {
+    /* Existing animation code */
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: var(--transition);
+    
+    /* ADD THESE LINES TO CENTER */
+    display: flex;             /* Use flexbox */
+    flex-direction: column;    /* Stack iframe and download link vertically */
+    align-items: center;       /* Centers items horizontally */
+    justify-content: center;   /* Centers items vertically */
+    width: 100%;               /* Take full width to allow centering */
+}
+
+#cvembed.active {
+    max-height: 500px; 
+    opacity: 1;
+    margin-top: 20px;
+}
+.cv-container {
+    width: 100%;         /* adjust width as needed */
+    max-width: 400px;   /* prevents it from getting too large */
+    margin: 0 auto;     /* centers horizontally */
+    display: block;
+}
+
+.cv-container img {
+    width: 200%;
+    height: 800px;       /* keeps the aspect ratio */
+}
+
+
+
+th, td {
+    padding: 150px;
+    border: 100px solid var(--border-color);
+    text-align: left;
+}
+
+th {
+    background-color: var(--primary);
+    color: white;
+    cursor: pointer;
+}
+
+/* --- Profile & Skills Grid --- */
+.profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.profile-img {
+    width: 130%;
+    max-width: 350px;
+    border-radius: 15px;
+    border: 5px solid var(--primary);
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.skill-card {
+    background: var(--bg-color);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+}
+#cvBody{
+    transition: all 0.3s ease;
+}
+
+.progress-bar {
+    height: 10px;
+    background: #e0e0e0;
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+.progress {
+    height: 1000%;
+    background: var(--primary);
+    border-radius: 5px;
+}
+
+
+
+/* --- Contact Form [cite: 37] --- */
+.contact-form-wrapper { max-width: 600px; }
+
+.form-group { margin-bottom: 20px; }
+
+.form-group label { display: block; margin-bottom: 5px; }
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background: var(--bg-alt);
+    color: var(--text-color);
+}
+
+
+/* --- Responsive Adjustments  --- */
+@media (max-width: 768px) {
+    .nav-menu { display: none; }
+    .profile-grid { grid-template-columns: 1fr; text-align: center; }
+}
+
+/* Initial Navbar State */
+.navbar {
+    transition: var(--transition);
+    padding: 10px 0; /* Normal padding */
+}
+
+/* Animated State (added via JS on scroll) */
+.navbar.scrolled {
+    height: 60px; /* Shrinks the height slightly */
+    background: var(--navbar-bg);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); /* Stronger shadow */
+    padding: 5px 0;
+    backdrop-filter: blur(10px); /* Modern frosted glass effect */
+}
+
+/* Subtle link animation */
+.nav-menu a::after {
+    content: '';
+    display: block;
+    width: 0;
+    height: 2px;
+    background: var(--primary);
+    transition: var(--transition);
+}
+
+.nav-menu a:hover::after {
+    width: 100%;
+}
+/* REPLACE your existing th, td styles with this */
+th, td {
+    padding: 12px 15px; /* Professional spacing */
+    border: 1px solid var(--border-color); /* Normal border thickness */
+    text-align: left;
+}
+
+th {
+    background-color: var(--primary);
+    color: white;
+    cursor: pointer;
+}
+
+/* Fix the wrapper to prevent it from stretching infinitely */
+.table-wrapper {
+    overflow-x: auto;
+    margin-top: 20px;
+    max-width: 100%;
+}
+.progress-bar {
+    height: 12px; /* Set a fixed height for the track */
+    background: #e0e0e0;
+    border-radius: 10px;
+    margin-top: 10px;
+    overflow: hidden; /* Ensures the blue bar stays inside */
+}
+
+.progress {
+    height: 100%; /* Changed from 1000% to 100% */
+    background: var(--primary);
+    border-radius: 10px;
+    transition: width 1s ease-in-out;
+}/* Fix the Profile Image size */
+.profile-img {
+    width: 100%; /* Changed from 130% to 100% of its container */
+    max-width: 300px; /* Limits the size on large screens */
+    height: auto;
+    border-radius: 15px;
+    border: 5px solid var(--primary);
+}
+
+
+.share-container {
+    text-align: center;
+    padding: 20px;
+    font-family: sans-serif;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.social-icon {
+    font-size: 2rem;
+    color: #555;
+    transition: transform 0.3s ease, color 0.3s ease;
+    text-decoration: none;
+}
+
+.social-icon:hover {
+    transform: translateY(-5px);
+}
+
+/* Hover Colors */
+.x-link:hover { color: #000000; }
+.gmail-link:hover { color: #db4437; }
+.fb-link:hover { color: #4267b2; }
+.insta-link:hover { color: #e1306c; }
+
+.projects {
+    background: linear-gradient(135deg, var(--bg-main), var(--bg-secondary));
+}
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+}
+.project-card {
+    background: var(--bg-secondary);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+    position: relative;
+}
+.project-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    border-color: var(--primary-color);
+}
+.project-image {
+    height: 200px;
+    overflow: hidden;
+}
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+.project-card:hover .project-image img {
+    transform: scale(1.1);
+}
+.project-content {
+    padding: 30px;
+}
+.project-content h3 {
+    font-size: 24px;
+    margin-bottom: 15px;
+    color: var(--text-primary);
+}
+.project-content p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+.project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+.project-tech span {
+    background: var(--bg-tertiary);
+    color: var(--primary-color);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    border: 1px solid var(--border-color);
+}
+
+.project-links {
+    display: flex;
+    gap: 15px;
+}
+
+.project-link {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.project-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary-color);
+    transition: width 0.3s ease;
+}
+
+.project-link:hover::after {
+    width: 100%;
+}
+/* Container Layout */
+.social-links {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+/* Base Icon Style */
+.social-icon {
+  font-size: 24px;
+  color: #8b949e; /* Default gray color */
+  text-decoration: none;
+  transition: all 0.3s ease; /* Smooth animation speed */
+  display: inline-block;
+}
+
+/* Hover Animation: Lift up and brighten */
+.social-icon:hover {
+  transform: translateY(-5px); /* Moves icon up */
+}
+
+/* Specific Brand Colors on Hover */
+.github-link:hover {
+  color: #120c0c; /* GitHub White */
+ 
+}
+
+
+
+.gmail-link:hover {
+  color: #ea4335; /* Gmail Red */
+}
+/* CV Section Styles */
+.cv-buttons {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.cv-buttons .btn {
+    margin: 0 10px;
+}
+
+.cv-wrapper {
+    display: none; /* Hidden by default */
+    opacity: 0;
+    transition: opacity 0.4s ease-in-out;
+    margin-top: 20px;
+}
+
+.cv-wrapper.visible {
+    display: block;
+    opacity: 1;
+}
+
+.cv-iframe {
+    width: 100%;
+    height: 800px;
+    border: none;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    max-width: 100%;
+}
+
+.cv-download {
+    text-align: center;
+    margin-top: 25px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .cv-iframe {
+        height: 600px;
+    }
+    
+    .cv-buttons .btn {
+        display: block;
+        width: 200px;
+        margin: 10px auto;
+    }
+}
+
+/* Animation Base State */
+.gallery-item {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+/* State when visible */
+.gallery-item.appear {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Hover Animation */
+#js-gallery-grid img {
+    transition: transform 0.4s ease, filter 0.4s ease, box-shadow 0.4s ease;
+}
+
+#js-gallery-grid img:hover {
+    transform: scale(1.05); /* Slight zoom */
+    filter: brightness(1.1); /* Slight brighten */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    z-index: 10;
+    cursor: pointer;
+}
+/* Progress Tracker Card */
+.proj-track {
+    background: #ffffff;
+    padding: 20px 25px; /* Added horizontal padding */
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    margin-bottom: 30px; 
+    
+    /* FIX: Force a specific width so it doesn't hit the screen edge */
+    width: 90%; 
+    max-width: 450px; 
+    margin-left: auto;
+    margin-right: auto;
+    
+    /* Ensure shadows aren't clipped */
+    overflow: visible; 
+}
+
+/* Individual Tracker Card */
+.proj-track {
+    background: #100202;
+    padding: 20px 25px; /* Added horizontal padding */
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    margin-bottom: 30px; 
+    
+    /* FIX: Force a specific width so it doesn't hit the screen edge */
+    width: 90%; 
+    max-width: 450px; 
+    margin-left: auto;
+    margin-right: auto;
+    
+    /* Ensure shadows aren't clipped */
+    overflow: visible; 
+}
+.track-bar {
+    width: 100%;
+    height: 10px;
+    background: #e9ecef; /* The light gray 'empty' part */
+    border-radius: 50px;
+    margin-top: 10px;
+    position: relative;
+    overflow: hidden; /* This keeps the blue fill inside the rounded edges */
+}
+
+
+
+/* Ensure the fill matches your blue brand color */
+.track-fill {
+    height: 10px;
+    background: #007bff;
+    border-radius: 10px;
+ 
+    transition: width 1.5s ease-in-out;
+}
+/* 1. Parent Container to line them up horizontally */
+.progress-grid {
+    display: flex;
+    flex-wrap: wrap; /* Allows cards to wrap if the screen is small */
+    gap: 25px;       /* This creates the distance between each card */
+    padding: 20px;
+    justify-content: flex-start;
+}
+
+/* 2. The Individual Card (Matches your white boxes) */
+.proj-track {
+    background: #ffffff;
+    padding: 20px 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08); /* Soft shadow from image */
+    min-width: 320px; /* Ensures they don't look too squashed */
+    flex: 0 1 auto;   /* Allows them to sit next to each other */
+}
+
+/* 3. Text Alignment (Name and % on the same line) */
+.track-info {
+    display: flex;
+    justify-content: flex-start; /* Keeps text together as seen in your image */
+    gap: 8px; 
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 12px;
+    color: #333;
+}
+
+/* 4. The Gray Bar */
+.track-bar {
+    width: 100%;
+    height: 10px;
+    background: #e9ecef;
+    border-radius: 50px;
+    overflow: hidden;
+}
+
+/* 5. The Blue Fill */
+.track-fill {
+    height: 100%;
+    background: #007bff; /* Bright blue from image */
+    border-radius: 50px;
+    transition: width 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+#education {
+    padding: 100px 0;
+}
+.filter-box {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: max-content;
+    flex-wrap: wrap;
+}
+.filter-box label {
+    color: var(--text-primary);
+    font-weight: 500;
+    white-space: nowrap;
+}
+.filter-box select {
+    padding: 12px 20px;
+    background: var(--bg-secondary);
+    border: 2px solid var(--border-color);
+    border-radius: 30px;
+    color: var(--text-primary);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition);
+    box-sizing: border-box;
+    appearance: none;
+    -webkit-appearance: none;
+}
+.filter-box select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 10px rgba(0, 217, 255, 0.3);
+}
+.video-wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    background: #000;
+}
+
+.main-video {
+    width: 100%;
+    display: block;
+    aspect-ratio: 16 / 9;
+}
+
+/* For the navigation link highlighting */
+.nav-menu a:hover i.fa-video {
+    color: var(--primary-color);
+}
+
+.send-btn {
+    /* Colors and Font */
+    background-color: #007bff;
+    color: #ffffff;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+
+    /* Sizing and Shape */
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    width: 100%; /* Makes it full width like your image */
+    
+    /* Animation and Cursor */
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Changes color slightly when you hover your mouse over it */
+.send-btn:hover {
+    background-color: #0056b3;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Makes the button "press down" when clicked */
+.send-btn:active {
+    transform: scale(0.98);
+}

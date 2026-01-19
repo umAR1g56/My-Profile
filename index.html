@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Portfolio | SE Student UET</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body data-theme="light">
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">UMAR's <span>Portfolio</span></a>
+           <ul class="nav-menu" id="nav-menu">
+    <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+    <li><a href="#profile"><i class="fas fa-user-circle"></i> Profile</a></li>
+    <li><a href="#CV"><i class="fas fa-id-card"></i> CV</a></li>
+    <li><a href="#academic"><i class="fas fa-graduation-cap"></i> Academic</a></li>
+    <li><a href="#skills"><i class="fas fa-code"></i> Skills</a></li>
+    <li><a href="#projects"><i class="fas fa-tasks"></i> Projects</a></li>
+    <li><a href="#gallery"><i class="fas fa-star"></i> Gallery</a></li>
+    <li><a href="#contact"><i class="fas fa-envelope"></i> Contact</a></li>
+    <li><a href="#video-section"><i class="fas fa-video"></i> Video</a></li>
+    <li><a href="#about"><i class="fas fa-info-circle"></i> About</a></li>
+    <li><button id="theme-toggle" class="theme-btn"><i class="fas fa-moon"></i></button></li>
+</ul>
+               
+            </div>
+        </div> 
+    </nav> 
+
+<section id="home" class="hero-section">
+    <div class="hero-container">
+        <div class="hero-image animate-left">
+            <img src="image.png" alt="Umar Farooq" class="profile-img">
+        </div>
+
+        <div class="hero-content animate-right">
+            <h1> <span class="highlight">I'm UMAR FAROOQ </span></h1>
+            <h3>Software Engineering Student @ UET Peshawar</h3>
+            <p>Passionate about creating clean, functional, and user-friendly web applications.</p>
+            <div class="hero-btns">
+                <a href="#projects" class="btn primary">View My Work</a>
+                <a href="#contact" class="btn secondary">Hire Me</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    <section id="profile" class="section bg-alt">
+        <h2 class="section-title">Personal Profile</h2>
+        <div class="container profile-grid">
+            <div class="profile-image-container">
+                <img src="image3.png" alt="Your Picture" class="profile-img">
+            </div>
+            <div class="profile-details">
+                 <div class="info-item"><strong>Name:</strong>Umar Farooq</div>
+                <div class="info-item"><strong>Registration No:</strong> 5126355</div>
+                <div class="info-item"><strong>Department:</strong> Software Engineering</div>
+                <div class="info-item"><strong>Campus:</strong> Abbottabad</div>
+                <div class="info-item"><strong>Email:</strong> umar931267@gmailcom</div>
+                 <div class="info-item"><strong>Gender:</strong>Male</div>
+                  <div class="info-item"><strong>Age:</strong>20</div>  
+                   <div class="info-item"><strong>Address:</strong> Takkar,Takht Bhai,Mardan</div>
+                <div class="info-item"><strong>Language:</strong> English, Urdu, Pashto</div>
+            </div>
+        </div>
+    
+        <section id="CV" class="section bg-alt">
+    <div class="container">
+        <h2 class="section-title">MY CV</h2>
+        
+        <div class="cv-buttons">                                                                  
+            <button id="openCV" class="btn primary">Open CV</button>
+            <button id="hideCV" class="btn secondary">Hide CV</button>
+        </div>
+        
+        <div id="cvEmbed" class="cv-wrapper">
+            <iframe 
+                src="MY CV.pdf" 
+                class="cv-iframe"
+                title="My CV - Embedded Viewer">
+            </iframe>
+            
+            <div class="cv-download">
+                <a href="MY CV.pdf" download class="btn primary">Download PDF</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    <section id="academic" class="section">
+        <h2 class="section-title">Academic Background</h2>
+        <div class="container">
+            <div class="table-controls">
+               
+            </div>
+            
+            <div class="filter-box">
+                <label for="levelFilter">Filter by Level:</label>
+                <select id="levelFilter">
+                    <option value="all">All Levels</option>
+                    <option value="SSC">SSC</option>
+                    <option value="HSSC">HSSC</option>
+                    <option value="BS Software Engineering">BS Software Engineering</option>
+                        
+                </select>
+            <input type="text" id="tableSearch" placeholder="Search for degrees or years..."
+                style="padding: 10px; margin-bottom: 10px; width: 100%; border-radius: 5px; border: 1px solid var(--border-color);">
+            <table id="academicTable" border="1" style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="cursor: pointer; background-color: var(--primary-color); color: white;">
+                      
+            <table id="academicTable">
+    <thead>
+        <tr>
+            <th onclick="sortTable(0)">Degree Level</th>
+            <th onclick="sortTable(1)">Institution</th>
+            <th onclick="sortTable(2)">Year</th>
+            <th onclick="sortTable(3)">Grade/CGPA</th>
+        </tr>
+    </thead>
+    <tbody>
+    
+            
+                        <tr><td>SSC (Science)</td><td>Rehman Public High School Fazal Abad</td><td>2023</td><td>A+</td></tr>
+                        <tr><td>HSSC (Pre-Eng)</td><td>Hadaf Collage Mardan </td><td>2025</td><td>A+</td></tr>
+                        <tr><td>BS Software Engineering</td><td>UET Peshawar Abbottabad Campus</td><td>2025-2029</td><td>Ongoing</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="section bg-alt">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="container skills-grid">
+            <div class="skill-card">
+                <div class="skill-info"><span>HTML</span><span>80%</span></div>
+                <div class="progress-bar"><div class="progress" style="width: 80%;"></div></div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-info"><span>JavaScript</span><span>65%</span></div>
+                <div class="progress-bar"><div class="progress" style="width: 75%;"></div></div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-info"><span>C Programming</span><span>95%</span></div>
+                <div class="progress-bar"><div class="progress" style="width: 95%;"></div></div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-info"><span>CSS</span><span>75%</span></div>
+                <div class="progress-bar"><div class="progress" style="width: 70%;"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="section">
+       
+        <div class="container project-gallery">
+            <div class="project-item">
+         </section>
+    <section id="projects" class="projects">
+        <div class="container">
+            <h2 class="section-title">Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="port.png" alt="Project 1">
+                    </div>
+                    <div class="project-content">
+                        <h3>Portfolio Website</h3>
+                        <p>A modern, responsive personal portfolio website built with HTML, CSS, and JavaScript
+                            featuring smooth animations and professional design.</p>
+                        <div class="project-tech">
+                            <span>HTML</span>
+                            <span>CSS</span>
+                            <span>JavaScript</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link">View Project</a>
+                            <a href="#" class="project-link">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="cms.png" alt="Project 2">
+                    </div>
+                    <div class="project-content">
+                        <h3>CMS(Campus Management System )</h3>
+                        <p>I build and manage the systems that allow companies to put content on their websites without needing to write code every time. Think of it like being the architect of a digital library</p>
+                        <div class="project-tech">
+                            <span>React</span>
+                            <span>Node.js</span>
+                            <span>MongoDB</span>
+                        </div>
+                        
+                        <div class="project-links">
+                            <a href="#" class="project-link">View Project</a>
+                            <a href="#" class="project-link">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+                
+                </div>
+            </div>
+            </div>
+           <div class="projects-progress-section">
+
+  <section id="project-tracking" class="section">
+    <div class="container">
+     
+        <div class="progress-grid">
+
+            <div class="proj-track">
+                <div class="track-info">
+                    <span>Portfolio Website</span>
+                    <span>80%</span>
+                </div>
+                <div class="track-bar">
+                    <div class="track-fill" style="width: 80%;"></div>
+                </div>
+            </div>
+
+            <div class="proj-track">
+                <div class="track-info">
+                    <span>Campus Management System</span>
+                    <span>95%</span>
+                </div>
+                <div class="track-bar">
+                    <div class="track-fill" style="width: 95%;"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+  
+    <section id="Gallery" class="Gallery">
+            <div class="container">
+                <h2 class="section-title">Gallery</h2>
+                <div class="gallery-container">
+                    <div class="about-text">
+                        <p class="about-intro">
+                                        <div id="js-gallery-grid"> <img src="umar.png" alt="gallery-img">
+                                            <img src="umar1.png" alt="gallery-img">
+                                            <img src="umar2.png" alt="gallery-img">
+                                            <img src="umar3.png" alt="gallery-img">
+                                          <section id="gallery" class="Gallery">
+        
+                                           
+                                        </div>
+                                    </div>
+                                </section>
+                            </section>
+
+
+    <section id="contact" class="section">
+
+           <div class="contact-form-container">
+    <h2>Get In Touch</h2>
+ 
+
+    <form id="my-form" action="https://formspree.io/f/maqqovwd" method="POST">
+        
+        <div class="input-group">
+            <label for="name">Name</label>
+            <input type="text" name="name" id="name" placeholder="Enter your name" required>
+        </div>
+
+        <div class="input-group">
+            <label for="email">Email</label>
+            <input type="email" name="email" id="email" placeholder="Enter your email" required>
+        </div>
+
+        <div class="input-group">
+            <label for="message">Message</label>
+            <textarea name="message" id="message" rows="5" placeholder="Your Message" required></textarea>
+        </div>
+<button type="submit" class="send-btn">Send Message</button>
+    
+
+        <p id="status-message" style="margin-top: 15px; font-weight: bold;"></p>
+    </form>
+</div>
+  
+
+</form>
+  
+  <p id="status"></p> </form>
+            <div id="form-status"></div>
+        </div>
+        <section id="video-section" class="section bg-alt">
+    <div class="container">
+        <h2 class="section-title">Featured Project Video</h2>
+        <div class="video-wrapper">
+            <video controls poster="video.png" class="main-video">
+                <source src="vedio.mp4" type="video/mp4">
+                <source src="vedio.mp4" type="video/webm">
+      
+            </video>
+        </div>
+    </div>
+</section>
+    </section>
+
+        <section id="about" class="section">
+        <h2 class="section-title">About Me</h2>
+        <div class="container about-flex">
+            <div class="about-text">
+                <p>I am a dedicated student currently pursuing a Bachelor's in Software Engineering at the Abbottabad Campus. My journey in programming started with curiosity and has grown into a deep interest in full-stack development.</p>
+                <p>I focus on writing efficient code in C and Java, while building beautiful interfaces using HTML, CSS, and JavaScript.</p>
+            </div>
+      
+    </section>
+        <div class="share-container">
+    <h3>Connect with me</h3>
+    <div class="social-links">
+        
+        <a href="https://github.com/umAR1g56" target="_blank" class="social-icon github-link">
+    <i class="fa-brands fa-github"></i>
+  </a>
+        <a href="mailto:umar931267@gmail.com" class="social-icon gmail-link">
+            <i class="fa-solid fa-envelope"></i>
+        </a>
+        <a href="https://www.facebook.com/share/1bD67hYe4Q/" target="_blank" class="social-icon fb-link">
+            <i class="fa-brands fa-facebook-f"></i>
+        </a>
+        <a href="https://instagram.com/umar_farooq931267" target="_blank" class="social-icon insta-link">
+            <i class="fa-brands fa-instagram"></i>
+        </a>
+    </div>
+</div>
+        </div>
+    </section>
+
+
+
+    <footer class="footer">
+        <p>&copy; 2025 Umar Farooq | UET Peshawar. All Rights Reserved.</p>
+    </footer>
+
+
+
+<script>
+    /**
+ * OEL - Information and Communication Technologies (Lab)
+ * Project: Dynamic Personal Portfolio Website
+ * Department of Software Engineering, UET Peshawar (Abbottabad Campus)
+ */
+
+document.addEventListener('DOMContentLoaded', () => {
+    
+    // --- 1. THEME SWITCHER (Light/Dark Mode) ---
+    // Requirement: Use JavaScript to store user preferences in local storage 
+    const themeToggle = document.getElementById('theme-toggle');
+    const body = document.body;
+    const icon = themeToggle.querySelector('i');
+
+    // Check for saved theme in local storage
+    const savedTheme = localStorage.getItem('portfolio-theme');
+    if (savedTheme) {
+        body.setAttribute('data-theme', savedTheme);
+        updateThemeIcon(savedTheme);
+    }
+
+    themeToggle.addEventListener('click', () => {
+        let currentTheme = body.getAttribute('data-theme');
+        let newTheme = currentTheme === 'light' ? 'dark' : 'light';
+        
+        body.setAttribute('data-theme', newTheme);
+        localStorage.setItem('portfolio-theme', newTheme); // Save preference 
+        updateThemeIcon(newTheme);
+    });
+
+    function updateThemeIcon(theme) {
+        if (theme === 'dark') {
+            icon.classList.replace('fa-moon', 'fa-sun');
+        } else {
+            icon.classList.replace('fa-sun', 'fa-moon');
+        }
+    }
+
+    // --- 2. ACADEMIC TABLE FILTERING ---
+    // Requirement: Include filtering functionality for the table 
+    const searchInput = document.getElementById('tableSearch');
+    const tableRows = document.querySelectorAll('#academicTable tbody tr');
+
+    searchInput.addEventListener('keyup', () => {
+        const query = searchInput.value.toLowerCase();
+
+        tableRows.forEach(row => {
+            const text = row.innerText.toLowerCase();
+            row.style.display = text.includes(query) ? '' : 'none';
+        });
+    });
+
+    // --- 3. ACADEMIC TABLE SORTING ---
+    // Requirement: Include sorting functionality using JavaScript 
+    window.sortTable = (columnIndex) => {
+        const table = document.getElementById("academicTable");
+        let switching = true;
+        let shouldSwitch;
+        let dir = "asc"; 
+        let switchCount = 0;
+
+        while (switching) {
+            switching = false;
+            const rows = table.rows;
+
+            for (let i = 1; i < (rows.length - 1); i++) {
+                shouldSwitch = false;
+                let x = rows[i].getElementsByTagName("TD")[columnIndex];
+                let y = rows[i + 1].getElementsByTagName("TD")[columnIndex];
+
+                if (dir === "asc") {
+                    if (x.innerHTML.toLowerCase() > y.innerHTML.toLowerCase()) {
+                        shouldSwitch = true;
+                        break;
+                    }
+                } else if (dir === "desc") {
+                    if (x.innerHTML.toLowerCase() < y.innerHTML.toLowerCase()) {
+                        shouldSwitch = true;
+                        break;
+                    }
+                }
+            }
+            if (shouldSwitch) {
+                rows[i].parentNode.insertBefore(rows[i + 1], rows[i]);
+                switching = true;
+                switchCount++;
+            } else {
+                if (switchCount === 0 && dir === "asc") {
+                    dir = "desc";
+                    switching = true;
+                }
+            }
+        }
+    };
+
+    // --- 4. CONTACT FORM VALIDATION ---
+    // Requirement: Use JavaScript validation to ensure fields are filled correctly [cite: 21, 37]
+    const contactForm = document.getElementById('contactForm');
+    const formStatus = document.getElementById('form-status');
+
+    contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const message = document.getElementById('message').value.trim();
+
+        if (name === "" || email === "" || message === "") {
+            showStatus("All fields are required!", "red");
+            return;
+        }
+
+        if (!validateEmail(email)) {
+            showStatus("Please enter a valid email address.", "red");
+            return;
+        }
+
+        // If validation passes
+        showStatus("Thank you! Your message has been sent.", "green");
+        contactForm.reset();
+    });
+
+    function validateEmail(email) {
+        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return re.test(email);
+    }
+
+    function showStatus(text, color) {
+        formStatus.textContent = text;
+        formStatus.style.color = color;
+        formStatus.style.marginTop = "10px";
+        formStatus.style.fontWeight = "bold";
+    }
+
+    // --- 5. RESPONSIVE NAVIGATION ---
+    // Requirement: Implement a mobile-friendly navigation bar [cite: 21]
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('nav-menu');
+
+    hamburger.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+        // Add CSS for .active in your stylesheet to show the menu
+    });
+});
+</script>
+
+<script>//Replace 'myButton' and 'myContent' with your actual IDs
+const btn = document.getElementById('myButton');
+const content = document.getElementById('myContent');
+
+btn.addEventListener('click', () => {
+  // This adds/removes the 'open' class every time you click
+  btn.classList.toggle('open');
+  content.classList.toggle('open');
+});
+</script>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const openBtn = document.getElementById('OpenCV');
+    const hideBtn = document.getElementById('HideCV');
+    const cvWrapper = document.getElementById('cvembed');
+
+    if (openBtn && hideBtn && cvWrapper) {
+        openBtn.addEventListener('click', () => {
+            cvWrapper.classList.add('active');
+        });
+
+        hideBtn.addEventListener('click', () => {
+            cvWrapper.classList.remove('active');
+        });
+    }
+});
+</script>
+<script>window.addEventListener('scroll', () => {
+    const navbar = document.querySelector('.navbar');
+    if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+    } else {
+        navbar.classList.remove('scrolled');
+    }
+});</script>
+    <script src="script.js"></script>
+    <script>document.querySelectorAll('.social-icon').forEach(icon => {
+    icon.addEventListener('click', () => {
+        console.log("Social link clicked!");
+    });
+});
+</script>
+<script>document.addEventListener('DOMContentLoaded', function () {
+    const cvWrapper = document.getElementById('cvEmbed');
+    const openBtn = document.getElementById('openCV');
+    const hideBtn = document.getElementById('hideCV');
+
+    // Open CV viewer
+    openBtn.addEventListener('click', function () {
+        cvWrapper.classList.add('visible');
+    });
+
+    // Hide CV viewer
+    hideBtn.addEventListener('click', function () {
+        cvWrapper.classList.remove('visible');
+    });
+
+    // Optional: Hide when clicking outside the iframe (improves UX)
+    cvWrapper.addEventListener('click', function (e) {
+        if (e.target === cvWrapper) {
+            cvWrapper.classList.remove('visible');
+        }
+    });
+});</script>
+<script>
+    const galleryContainer = document.querySelector('.Gallery .container');
+    const galleryGrid = document.getElementById('js-gallery-grid');
+    const images = galleryGrid.getElementsByTagName('img');
+    galleryContainer.style.maxWidth = '100%';
+    galleryContainer.style.padding = '0 10px';
+    galleryGrid.style.display = 'grid';
+    galleryGrid.style.gridTemplateColumns = 'repeat(4, 1fr)'; 
+    galleryGrid.style.gap = '20px'; 
+    galleryGrid.style.width = '100%';
+    for (let img of images) {
+        img.style.width = '100%';       
+        img.style.height = '380px';     
+        img.style.objectFit = 'cover';  
+        img.style.borderRadius = '12px';
+        img.style.boxShadow = '0 4px 15px rgba(0,0,0,0.3)';
+    }
+</script>
+<script>document.querySelectorAll('.nav-menu a').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+        // Only target internal links
+        if (this.getAttribute('href').startsWith('#')) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            const targetElement = document.querySelector(targetId);
+            
+            if (targetElement) {
+                targetElement.scrollIntoView({
+                    behavior: 'smooth'
+                });
+            }
+        }
+    });
+});</script>
+<script>document.addEventListener('DOMContentLoaded', () => {
+    const levelFilter = document.getElementById('levelFilter');
+    const tableSearch = document.getElementById('tableSearch'); // Fixed ID
+    const tableRows = document.querySelectorAll('#academicTable tbody tr');
+
+    function filterAcademicTable() {
+        const selectedLevel = levelFilter.value.toLowerCase();
+        const searchQuery = tableSearch.value.toLowerCase();
+
+        tableRows.forEach(row => {
+            const rowText = row.textContent.toLowerCase();
+            const degreeLevelText = row.cells[0].textContent.toLowerCase();
+
+            // Condition 1: Check Dropdown
+            const matchesLevel = (selectedLevel === "all" || degreeLevelText.includes(selectedLevel));
+            
+            // Condition 2: Check Search Input
+            const matchesSearch = rowText.includes(searchQuery);
+
+            // Logic: Row must satisfy BOTH conditions
+            if (matchesLevel && matchesSearch) {
+                row.style.display = "";
+            } else {
+                row.style.display = "none";
+            }
+        });
+    }
+
+    // Attach events to both inputs
+    levelFilter.addEventListener('change', filterAcademicTable);
+    tableSearch.addEventListener('input', filterAcademicTable);
+});</script>
+;</script>
+<script>document.querySelectorAll('.nav-menu a').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+        if (this.getAttribute('href').startsWith('#')) {
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    });
+});</script>
+
+</body>
+</html>
